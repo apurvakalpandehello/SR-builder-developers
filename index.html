@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S R Builders & Developer | Premium Real Estate Amravati</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c5a880; /* Elegant Construction Gold */
+            --primary-dark: #a3875f;
+            --dark: #0f172a; /* Deep Slate Black */
+            --dark-blue: #1e293b;
+            --light: #f8fafc;
+            --text-dark: #334155;
+            --text-light: #f1f5f9;
+            --accent: #e2e8f0;
+            --transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* 3D Root Perspective Styling */
+        html {
+            perspective: 1200px;
+        }
+
+        /* Scroll Animation Utility Hooks */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px) scale(0.96);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Fully Responsive Top Bar Component */
+        .top-bar {
+            background-color: var(--dark);
+            color: var(--text-light);
+            padding: 0.75rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            border-bottom: 2px solid var(--primary);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .top-info {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .top-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .top-info i {
+            color: var(--primary);
+        }
+
+        .top-socials {
+            display: flex;
+            gap: 15px;
+        }
+
+        .top-socials a {
+            color: var(--text-light);
+            transition: 0.3s;
+        }
+
+        .top-socials a:hover {
+            color: var(--primary);
+            transform: translateY(-2px) scale(1.15);
+        }
+
+        /* Responsive Header Navigation Menu */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h2 {
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 3D Styled Action Buttons */
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(197, 168, 128, 0.3);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--dark);
+            color: var(--primary);
+            transform: translateY(-4px) translateZ(15px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Section Universal Typography */
+        section {
+            padding: 6.5rem 5%;
+            width: 100%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.6rem;
+            color: var(--dark);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header p {
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            margin: 15px auto 0 auto;
+        }
+
+        /* Core 3D Interactive Card Structures */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card-3d {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+            transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(0,0,0,0.03);
+            position: relative;
+        }
+
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(10deg) translateY(-8px);
+            box-shadow: -15px 20px 40px rgba(0,0,0,0.12);
+            border-color: var(--primary);
+        }
+
+        .card-3d i {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transform: translateZ(30px);
+        }
+
+        .card-3d h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+            transform: translateZ(20px);
+        }
+
+        .card-3d p {
+            font-family: 'Open Sans', sans-serif;
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Hero Showcase Platform */
+        #home {
+            min-height: 85vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-content h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+
+        .hero-btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Split Section Layouts (About, Values) */
+        .split-layout {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .split-left { flex: 1.2; }
+        .split-left h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--dark); }
+        .split-left p { font-family: 'Open Sans', sans-serif; line-height: 1.8; color: #475569; margin-bottom: 1.5rem; }
+
+        .split-right {
+            flex: 0.8;
+            background: var(--dark);
+            color: white;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 15px 15px 45px rgba(0,0,0,0.15);
+            border-bottom: 5px solid var(--primary);
+        }
+
+        .split-right h3 { color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem; }
+        .split-right ul { list-style: none; }
+        .split-right ul li { margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
+        .split-right ul li i { color: var(--primary); margin-top: 4px; }
+
+        /* Checklist Block Utility */
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .check-item {
+            background: #fff;
+            padding: 1.25rem;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            font-weight: 700;
+            color: var(--dark);
+            transition: 0.3s;
+        }
+        .check-item:hover {
+            transform: translateY(-3px);
+            background: var(--primary);
+            color: white;
+        }
+        .check-item i { color: var(--primary); font-size: 1.3rem; }
+        .check-item:hover i { color: white; }
+
+        /* Dynamic Projects Image Blocks */
+        .project-card {
+            padding: 0;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .project-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .project-info {
+            padding: 2rem;
+        }
+
+        /* Statistics Metrics Panel */
+        .stats-banner {
+            background: linear-gradient(135deg, var(--dark), var(--dark-blue));
+            color: white;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 5rem 5%;
+            text-align: center;
+        }
+        .stat-node h3 { font-size: 3.2rem; color: var(--primary); font-weight: 800; margin-bottom: 6px; }
+        .stat-node p { text-transform: uppercase; font-size: 0.85rem; tracking-spacing: 1px; color: #94a3b8; }
+
+        /* Architectural Premium Gallery */
+        .gallery-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-node {
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        .gallery-node:hover {
+            transform: scale(1.03) rotate(1deg);
+            box-shadow: 0 15px 35px rgba(197,168,128,0.25);
+        }
+        .gallery-layer {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(15,23,42,0.9));
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Testimonials Structure */
+        .star-rating { color: var(--primary); margin-bottom: 1rem; }
+        .testimonial-card h4 { margin-top: 1.25rem; color: var(--dark); font-size: 1.1rem; }
+
+        /* Interactive FAQ Accordion Elements */
+        .faq-block {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .faq-item {
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .faq-trigger {
+            padding: 1.25rem 2rem;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--dark);
+            transition: 0.3s;
+        }
+        .faq-trigger:hover { color: var(--primary); }
+        .faq-content {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            font-family: 'Open Sans', sans-serif;
+            color: #475569;
+            line-height: 1.7;
+        }
+        .faq-item.active .faq-content {
+            padding: 1.25rem 2rem 2rem 2rem;
+            max-height: 200px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .faq-item.active .faq-trigger i {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        /* Contact Operations & Live Forms */
+        .form-panel {
+            background: white;
+            padding: 3.5rem;
+            border-radius: 8px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.04);
+            flex: 1.3;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-node { display: flex; flex-direction: column; gap: 0.5rem; }
+        .form-node label { font-weight: 600; font-size: 0.85rem; color: var(--dark); text-transform: uppercase; }
+        .form-node input, .form-node select, .form-node textarea {
+            padding: 0.85rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        .form-node input:focus, .form-node select:focus, .form-node textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* Premium Modular Footer Matrix */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 5.5rem 5% 2rem 5%;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3.5rem;
+            margin-bottom: 3.5rem;
+        }
+        .footer-node h4 {
+            font-size: 1.15rem;
+            margin-bottom: 1.75rem;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-node h4::after {
+            content: ''; display: block; width: 40px; height: 3px; background: var(--primary); margin-top: 8px;
+        }
+        .footer-node p { color: #94a3b8; line-height: 1.7; font-size: 0.95rem; font-family: 'Open Sans', sans-serif; }
+        .footer-node ul { list-style: none; }
+        .footer-node ul li { margin-bottom: 0.8rem; }
+        .footer-node ul li a { color: #94a3b8; text-decoration: none; transition: 0.3s; font-size: 0.95rem; }
+        .footer-node ul li a:hover { color: var(--primary); padding-left: 6px; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e293b;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Google Map Container Alignment */
+        .map-wrapper {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-top: 2rem;
+        }
+
+        /* Tablet & Mobile Layout Systems */
+        @media (max-width: 992px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2.5rem;
+                gap: 24px;
+                box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+                display: none;
+            }
+            .nav-links.active { display: flex; }
+            .split-layout { flex-direction: column; }
+            .hero-content h1 { font-size: 2.8rem; }
+            section { padding: 4.5rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Responsive Top Utility Info Strip Bar -->
+    <div class="top-bar">
+        <div class="top-info">
+            <span><i class="fa-solid fa-phone"></i> +91 XXXXX XXXXX</span>
+            <span><i class="fa-solid fa-envelope"></i> info@srbuilders.com</span>
+            <span><i class="fa-solid fa-location-dot"></i> Shivaji Nagar, Amravati, Maharashtra</span>
+            <span><i class="fa-solid fa-clock"></i> Mon - Sat : 10:00 AM - 7:00 PM</span>
+        </div>
+        <div class="top-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </div>
+
+    <!-- Main Floating Blur Sticky Header -->
+    <header>
+        <div class="logo">
+            <h2><i class="fa-solid fa-compass-drafting"></i> S R <span>Builders</span></h2>
+        </div>
+        <i class="fa-solid fa-bars menu-toggle" id="menu-hamburger"></i>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact" class="btn" style="color:white; padding:0.5rem 1.2rem;">Contact Us</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Frontage Area -->
+    <section id="home">
+        <div class="hero-content reveal active">
+            <h4>S R Builders & Developer</h4>
+            <h1>Building Dreams Into Reality</h1>
+            <p>Premium Residential & Commercial Properties in Amravati. We specialize in creating modern homes, premium apartments, commercial spaces, and investment-friendly plots with exceptional quality, innovative designs, and timely project delivery.</p>
+            <div class="hero-btn-group">
+                <a href="#projects" class="btn"><i class="fa-solid fa-city"></i> View Projects</a>
+                <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section Panel -->
+    <section id="about">
+        <div class="section-header reveal">
+            <h2>About Us</h2>
+            <p>Welcome to S R Builders & Developer</p>
+        </div>
+        <div class="split-layout reveal">
+            <div class="split-left">
+                <p>S R Builders & Developer is one of the trusted real estate developers in Amravati, dedicated to delivering quality construction with transparency, innovation, and customer satisfaction. We build homes that combine comfort, elegance, and long-term value.</p>
+                <p>Whether you're looking for your dream home, a commercial property, or a smart real estate investment, our experienced team is committed to helping you every step of the way.</p>
+                
+                <h3 style="margin-top:2rem;">Why Choose Us</h3>
+                <div class="checklist-grid">
+                    <div class="check-item"><i class="fa-solid fa-circle-check"></i> Premium Quality</div>
+                    <div class="check-item"><i class="fa-solid fa-circle-check"></i> Modern Architecture</div>
+                    <div class="check-item"><i class="fa-solid fa-circle-check"></i> On-Time Delivery</div>
+                    <div class="check-item"><i class="fa-solid fa-circle-check"></i> Transparent Docs</div>
+                    <div class="check-item"><i class="fa-solid fa-circle-check"></i> Prime Locations</div>
+                    <div class="check-item"><i class="fa-solid fa-circle-check"></i> Affordable Pricing</div>
+                </div>
+            </div>
+            
+            <div class="split-right">
+                <h3>Our Core Core Alignment</h3>
+                <ul>
+                    <li><i class="fa-solid fa-eye"></i> <strong>Vision:</strong> To become one of the most trusted and preferred real estate developers in Maharashtra through quality, innovation, and customer satisfaction.</li>
+                    <li style="margin-top:1.5rem;"><i class="fa-solid fa-bullseye"></i> <strong>Mission:</strong> To deliver high-quality residential and commercial projects that exceed customer expectations.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Metrics Counter Section -->
+    <div class="stats-banner">
+        <div class="stat-node"><h3>15+</h3><p>Years Experience</p></div>
+        <div class="stat-node"><h3>1000+</h3><p>Happy Customers</p></div>
+        <div class="stat-node"><h3>50+</h3><p>Projects Completed</p></div>
+        <div class="stat-node"><h3>100+</h3><p>Expert Professionals</p></div>
+    </div>
+
+    <!-- Projects Section Dashboard Grid -->
+    <section id="projects" style="background-color: #f1f5f9;">
+        <div class="section-header reveal">
+            <h2>Featured Projects</h2>
+            <p>Explore Residential & Commercial Real Estate</p>
+        </div>
+        <div class="grid-container reveal">
+            <div class="card-3d project-card">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="project-info">
+                    <h3>Luxury Apartment</h3>
+                    <p>Modern apartments equipped completely with premium amenities and functional architectures.</p>
+                </div>
+            </div>
+            <div class="card-3d project-card">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="project-info">
+                    <h3>Premium Villas</h3>
+                    <p>Independent luxury structural villas built with highly elegant infrastructure assets.</p>
+                </div>
+            </div>
+            <div class="card-3d project-card">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="project-info">
+                    <h3>Residential Plots</h3>
+                    <p>Highly strategic and well-developed investment plots across prime corporate locations.</p>
+                </div>
+            </div>
+            <div class="card-3d project-card">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="project-info">
+                    <h3>Commercial Complex</h3>
+                    <p>Premium functional shops and expansive corporate office modules tailored for businesses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Specifications & Highlights Checklist -->
+    <section style="background-color: var(--dark); color: white;">
+        <div class="section-header reveal">
+            <h2 style="color:white;">Project Highlights</h2>
+        </div>
+        <div class="grid-container reveal">
+            <div class="check-item"><i class="fa-solid fa-building-shield"></i> Premium Construction</div>
+            <div class="check-item"><i class="fa-solid fa-compass"></i> Vastu-Friendly Layout</div>
+            <div class="check-item"><i class="fa-solid fa-dumbbell"></i> Modern Amenities</div>
+            <div class="check-item"><i class="fa-solid fa-tree"></i> Landscaped Gardens</div>
+            <div class="check-item"><i class="fa-solid fa-shield-halved"></i> 24x7 Infrastructure Security</div>
+            <div class="check-item"><i class="fa-solid fa-square-parking"></i> Ample Systematic Parking</div>
+            <div class="check-item"><i class="fa-solid fa-child-reaching"></i> Children's Play Area</div>
+            <div class="check-item"><i class="fa-solid fa-route"></i> Excellent Site Connectivity</div>
+        </div>
+    </section>
+
+    <!-- Services Rendered Platform -->
+    <section id="services">
+        <div class="section-header reveal">
+            <h2>Our Services</h2>
+            <p>Comprehensive Corporate Property Infrastructure Solutions</p>
+        </div>
+        <div class="grid-container reveal">
+            <div class="card-3d"><i class="fa-solid fa-house-user"></i><h3>Residential Construction</h3><p>Beautiful homes specifically customized and tailored for modern structural families.</p></div>
+            <div class="card-3d"><i class="fa-solid fa-building"></i><h3>Commercial Projects</h3><p>Premium modern multi-tier office architectures and highly optimized business complexes.</p></div>
+            <div class="card-3d"><i class="fa-solid fa-map-location-dot"></i><h3>Plot Development</h3><p>Well-planned plots across highly demanding modern spatial industrial zones.</p></div>
+            <div class="card-3d"><i class="fa-solid fa-trowel-bricks"></i><h3>Construction Services</h3><p>High-grade corporate structural creation deployments using premium resource modules.</p></div>
+            <div class="card-3d"><i class="fa-solid fa-comments-dollar"></i><h3>Property Consultation</h3><p>Expert analytical financial and location advisory guidance for property investments.</p></div>
+            <div class="card-3d"><i class="fa-solid fa-couch"></i><h3>Interior Solutions</h3><p>Highly functional aesthetic custom interior spatial formatting and modern decors.</p></div>
+        </div>
+    </section>
+
+    <!-- Picture Gallery Section Grid Layout -->
+    <section id="gallery" style="background-color: #f1f5f9;">
+        <div class="section-header reveal">
+            <h2>Our Gallery</h2>
+            <p>Visualizing Creative Engineering Layouts</p>
+        </div>
+        <div class="gallery-matrix reveal">
+            <div class="gallery-node" style="background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=500&q=80');"><div class="gallery-layer">Project Showcases</div></div>
+            <div class="gallery-node" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=500&q=80');"><div class="gallery-layer">Construction Progress</div></div>
+            <div class="gallery-node" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80');"><div class="gallery-layer">Completed Interiors</div></div>
+            <div class="gallery-node" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=500&q=80');"><div class="gallery-layer">Exterior Elevations</div></div>
+        </div>
+    </section>
+
+    <!-- Testimonials Layout Platform -->
+    <section id="testimonials">
+        <div class="section-header reveal">
+            <h2>Customer Testimonials</h2>
+        </div>
+        <div class="grid-container reveal">
+            <div class="card-3d testimonial-card">
+                <div class="star-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"Excellent construction quality and timely possession. Highly recommended."</p>
+                <h4>Rajesh Patil</h4>
+            </div>
+            <div class="card-3d testimonial-card">
+                <div class="star-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"Professional team and transparent process throughout our home purchase parameters."</p>
+                <h4>Sneha Kulkarni</h4>
+            </div>
+            <div class="card-3d testimonial-card">
+                <div class="star-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"One of the best builders in Amravati region. Great supportive customer assistance setup."</p>
+                <h4>Amit Deshmukh</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive FAQ Component Accordion Grid -->
+    <section id="faq" style="background-color: #f1f5f9;">
+        <div class="section-header reveal">
+            <h2>FAQ Section</h2>
+            <p>Frequently Asked Queries</p>
+        </div>
+        <div class="faq-block reveal">
+            <div class="faq-item">
+                <div class="faq-trigger">Why choose S R Builders? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-content">Because we deliver premium, state-of-the-art structural construction setups with completely verified and transparent operations paperwork.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-trigger">Do you provide home loan assistance? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-content">Yes, our corporate management helps interface directly with the leading global and national banking organizations.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-trigger">Are your projects RERA compliant? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-content">Project approvals and compliance configurations completely align based on individual real-estate properties. Contact our support desk for exact node metrics.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-trigger">Can I schedule a site visit? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-content">Yes! Site visiting operations can easily be blocked anytime through scheduling booking requests with our customer team.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Configuration Form System Grid -->
+    <section id="contact">
+        <div class="section-header reveal">
+            <h2>Contact Us</h2>
+        </div>
+        <div class="split-layout reveal">
+            <div style="flex: 0.8; display:flex; flex-direction:column; gap: 1.5rem;">
+                <div class="card-3d" style="padding:1.5rem;"><p><strong><i class="fa-solid fa-building-flag" style="font-size:1.2rem; margin:0 10px 0 0; color:var(--primary);"></i> Office:</strong> S R Builders & Developer, Shivaji Nagar, Amravati, Maharashtra</p></div>
+                <div class="card-3d" style="padding:1.5rem;"><p><strong><i class="fa-solid fa-headset" style="font-size:1.2rem; margin:0 10px 0 0; color:var(--primary);"></i> Helpline:</strong> +91 XXXXX XXXXX</p></div>
+                <div class="card-3d" style="padding:1.5rem;"><p><strong><i class="fa-solid fa-envelope-open-text" style="font-size:1.2rem; margin:0 10px 0 0; color:var(--primary);"></i> Mail Desk:</strong> info@srbuilders.com</p></div>
+                
+                <!-- Google Maps Embed for Location Context -->
+                <div class="map-wrapper">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d59643.43572851167!2d77.72752009264426!3d20.933742410312675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd6a4a618d6b795%3A0xc348e35472bc201c!2sShivaji%20Nagar%2C%20Amravati%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="form-panel">
+                <form onsubmit="event.preventDefault(); alert('Enquiry Sent Successfully!');">
+                    <div class="form-grid">
+                        <div class="form-node"><label>Full Name</label><input type="text" placeholder="Enter Full Name" required></div>
+                        <div class="form-node"><label>Mobile Number</label><input type="tel" placeholder="Enter Mobile Number" required></div>
+                        <div class="form-node"><label>Email Address</label><input type="email" placeholder="Enter Email Address" required></div>
+                        <div class="form-node">
+                            <label>Property Type</label>
+                            <select required>
+                                <option value="">Select Structure</option>
+                                <option>Residential Apartment</option>
+                                <option>Premium Villa</option>
+                                <option>Investment Plot</option>
+                                <option>Commercial Office</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-node"><label>Budget Range</label><input type="text" placeholder="e.g. 40 Lakhs"></div>
+                        <div class="form-node"><label>Preferred Location</label><input type="text" placeholder="e.g. Shivaji Nagar"></div>
+                    </div>
+                    <div class="form-node"><label>Message Details</label><textarea rows="4" placeholder="Briefly write your custom query specifications..." required></textarea></div>
+                    <button type="submit" class="btn" style="width:100%; justify-content:center; margin-top:1.5rem;">Send Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Modular Matrix Footer Elements -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-node">
+                <h4>S R Builders</h4>
+                <p>Creating elite infrastructural environments across Amravati with unparalleled structural engineering excellence.</p>
+            </div>
+            <div class="footer-node">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-node">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Residential Projects</a></li>
+                    <li><a href="#services">Commercial Complexes</a></li>
+                    <li><a href="#services">Plot Development</a></li>
+                    <li><a href="#services">Construction Deployment</a></li>
+                </ul>
+            </div>
+            <div class="footer-node">
+                <h4>Social Network</h4>
+                <p style="margin-bottom:1rem;">Follow us on social networks for construction status updates.</p>
+                <div class="top-socials" style="font-size:1.2rem;">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 S R Builders & Developer. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Interactive Component Controls Scripts -->
+    <script>
+        // Responsive Hamburger Mobile Toggle Navigation Engine
+        const navToggleBtn = document.getElementById('menu-hamburger');
+        const overlayLinks = document.querySelector('.nav-links');
+
+        navToggleBtn.addEventListener('click', () => {
+            overlayLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => overlayLinks.classList.remove('active'));
+        });
+
+        // IntersectionObserver-driven viewport tracking logic animation
+        const visualRevealNodes = document.querySelectorAll('.reveal');
+        const layoutObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.08 });
+        visualRevealNodes.forEach(n => layoutObserver.observe(n));
+
+        // Interactive 3D Card mouse movement rotation coordinates
+        const dynamicCards = document.querySelectorAll('.card-3d');
+        dynamicCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                let metrics = card.getBoundingClientRect();
+                let horizontalX = e.clientX - metrics.left - (metrics.width / 2);
+                let verticalY = e.clientY - metrics.top - (metrics.height / 2);
+                card.style.transform = `rotateY(${horizontalX / 12}deg) rotateX(${-verticalY / 12}deg) translateY(-8px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `rotateY(0deg) rotateX(0deg) translateY(0px)`;
+            });
+        });
+
+        // Active State Nav-link tracking during scrolling events
+        const siteSections = document.querySelectorAll('section');
+        const navigationLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let contextNodeId = '';
+            siteSections.forEach(sec => {
+                const distanceTop = sec.offsetTop;
+                const nodeHeight = sec.clientHeight;
+                if (pageYOffset >= (distanceTop - nodeHeight / 3)) {
+                    contextNodeId = sec.getAttribute('id');
+                }
+            });
+            navigationLinks.forEach(anchor => {
+                anchor.classList.remove('active');
+                if (anchor.getAttribute('href').includes(contextNodeId)) {
+                    anchor.classList.add('active');
+                }
+            });
+        });
+
+        // Interactive FAQ Accordion Trigger
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const parent = trigger.parentElement;
+                parent.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
